@@ -85,6 +85,8 @@ The last 168 hours are also available as JSON, without an API key:
 curl "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
 ```
 
+To ask for the price in an AI chat, connect our [MCP server](https://github.com/Tronergy/tron-energy-mcp). It needs no account.
+
 ## Compare it with burning TRX
 
 Without energy, the network burns 100 sun for each energy: 6.5 TRX for 65,000. A transfer to an address without USDT needs about twice the energy. Bandwidth is a separate fee.
