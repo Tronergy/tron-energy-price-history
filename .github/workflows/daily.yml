@@ -1,0 +1,26 @@
+name: daily
+on:
+  schedule:
+    - cron: '23 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest
+      - run: python3 update.py --build && git diff --exit-code
+      - name: Add the finished hours
+        if: github.event_name != 'push'
+        run: |
+          python3 update.py
+          python3 -m unittest
+          git add prices-hourly.csv by-hour-of-day.csv by-day.csv README.md README.zh-CN.md
+          git diff --cached --quiet && exit 0
+          git -c user.name=Tronergy -c user.email=tronergy.io@gmail.com commit -m "Add prices up to $(tail -1 prices-hourly.csv | cut -c1-13):00 UTC"
+          git push
