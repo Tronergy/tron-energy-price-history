@@ -54,11 +54,12 @@ class Numbers(unittest.TestCase):
     def test_missing_hours_are_counted(self):
         self.assertEqual(update.missing_hours(self.rows), 32)
 
-    def test_both_languages_show_equal_numbers(self):
-        for text in (update.english(update.facts(self.rows)), update.chinese(update.facts(self.rows))):
+    def test_every_language_shows_equal_numbers(self):
+        for text in (write(update.facts(self.rows)) for write in (update.english, update.chinese, update.russian)):
             self.assertIn("1.100 TRX", text)
             self.assertIn("2.200 TRX", text)
         self.assertIn("UTC 16:00（UTC+8 00:00）", update.chinese(update.facts(self.rows)))
+        self.assertIn("16:00 UTC (19:00 по UTC+3)", update.russian(update.facts(self.rows)))
 
 
 class SavedFile(unittest.TestCase):
@@ -75,7 +76,7 @@ class SavedFile(unittest.TestCase):
     def test_building_twice_changes_nothing(self):
         with tempfile.TemporaryDirectory() as name:
             folder = Path(name)
-            for file in ("prices-hourly.csv", "README.md", "README.zh-CN.md"):
+            for file in ("prices-hourly.csv", "README.md", "README.zh-CN.md", "README.ru.md"):
                 (folder / file).write_bytes((update.HERE / file).read_bytes())
             update.build(folder)
             first = {file.name: file.read_bytes() for file in folder.iterdir()}

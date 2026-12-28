@@ -1,6 +1,6 @@
 # TRON energy rental: hourly price history of one seller
 
-[中文](README.zh-CN.md)
+[中文](README.zh-CN.md) | [Русский](README.ru.md)
 
 We are [Tronergy](https://tronergy.io/price) and we sell this energy. This is the price that we quoted for 65,000 TRON energy, hour by hour, since 17 December 2026. 65,000 energy covers one USDT (TRC-20) transfer to an address that already holds USDT.
 

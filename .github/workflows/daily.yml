@@ -20,7 +20,7 @@ jobs:
         run: |
           python3 update.py
           python3 -m unittest
-          git add prices-hourly.csv by-hour-of-day.csv by-day.csv README.md README.zh-CN.md
+          git add prices-hourly.csv by-hour-of-day.csv by-day.csv README.md README.zh-CN.md README.ru.md
           git diff --cached --quiet && exit 0
           git -c user.name=Tronergy -c user.email=tronergy.io@gmail.com commit -m "Add prices up to $(tail -1 prices-hourly.csv | cut -c1-13):00 UTC"
           git push

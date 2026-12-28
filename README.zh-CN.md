@@ -1,6 +1,6 @@
 # TRON 能量租赁：每小时历史价格（单一卖家公开数据）
 
-[English](README.md)
+[English](README.md) | [Русский](README.ru.md)
 
 我们是 [Tronergy](https://tronergy.io/zh/price)，出售 TRON（波场）能量。这里记录自 2026 年 12 月 17 日起，我们每小时对 65,000 能量的报价。向已持有 USDT 的地址转一笔 USDT（TRC-20），65,000 能量就够用。
 

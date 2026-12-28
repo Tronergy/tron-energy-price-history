@@ -156,6 +156,26 @@ def chinese(fact):
 {table(['日期（UTC）', '中位数', '最低', '最高', '小时数'], days)}"""
 
 
+def russian(fact):
+    hours = [[hour["hour_utc"], names([hour], 3)[0], names([hour], 5)[0], hour["median_trx"], hour["min_trx"], hour["max_trx"], hour["quoted_hours"]] for hour in fact["hours"]]
+    days = [[day["day_utc"], day["median_trx"], day["min_trx"], day["max_trx"], day["quoted_hours"]] for day in fact["days"][-8:]]
+    both = lambda group: f"{' и '.join(names(group))} UTC ({' и '.join(names(group, 3))} по UTC+3)"
+    return f"""**Период:** с {shown(fact['first'])} по {shown(fact['last'])} UTC (начало первого и последнего часа). Часов всего: {fact['rows']}, с предложением цены: {fact['quoted']}, пропущено: {fact['missing']}.
+
+**Самая низкая медиана:** {fact['low'][0]['median_trx']} TRX, час с началом в {both(fact['low'])}. Дней в расчёте: {spread(fact['low'])}.
+**Самая высокая медиана:** {fact['high'][0]['median_trx']} TRX, час с началом в {both(fact['high'])}. Дней в расчёте: {spread(fact['high'])}.
+
+### Цена по часам суток
+
+TRX за 65 000 энергии, только часы с предложением цены.
+
+{table(['Начало часа (UTC)', 'UTC+3', 'UTC+5', 'Медиана', 'Минимум', 'Максимум', 'Дней'], hours)}
+
+### Последние дни
+
+{table(['День (UTC)', 'Медиана', 'Минимум', 'Максимум', 'Часов'], days)}"""
+
+
 def with_numbers(text, numbers):
     before, rest = text.split(START)
     return f"{before}{START}\n{numbers}\n{END}{rest.split(END)[1]}"
@@ -166,7 +186,7 @@ def build(folder):
     columns = ["quoted_hours", "median_trx", "min_trx", "max_trx"]
     write_rows(folder / "by-hour-of-day.csv", ["hour_utc"] + columns, by_hour(rows))
     write_rows(folder / "by-day.csv", ["day_utc"] + columns, by_day(rows))
-    for name, write in (("README.md", english), ("README.zh-CN.md", chinese)):
+    for name, write in (("README.md", english), ("README.zh-CN.md", chinese), ("README.ru.md", russian)):
         page = folder / name
         page.write_text(with_numbers(page.read_text(encoding="utf-8"), write(facts(rows))), encoding="utf-8")
 
